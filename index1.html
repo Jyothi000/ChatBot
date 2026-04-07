@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBot AI - Professional Anatomy Assistant</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>MediBot AI</span>
+                </div>
+                <div class="version">v2.0</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="#" class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="anatomy">
+                        <i class="fas fa-user-md"></i>
+                        <span>Anatomy</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="procedures">
+                        <i class="fas fa-procedures"></i>
+                        <span>Procedures</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="simulation">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span>3D Simulation</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Tools</div>
+                    <a href="#" class="nav-item" data-page="history">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="username">Guest User</div>
+                        <div class="status">Free Plan</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>AI Assistant</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-center">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search anatomy, procedures...">
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="connection-status">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">Connected</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-content">
+                        <h1 class="welcome-title">
+                            <span class="gradient-text">Explore Human Anatomy</span>
+                            <br>with AI Precision
+                        </h1>
+                        <p class="welcome-description">
+                            Get instant, accurate explanations about human anatomy, medical procedures, 
+                            and 3D visualizations powered by advanced AI technology.
+                        </p>
+                        <div class="quick-actions">
+                            <button class="action-btn primary" onclick="startNewChat()">
+                                <i class="fas fa-plus"></i>
+                                New Conversation
+                            </button>
+                            <button class="action-btn secondary" onclick="loadSampleQuestions()">
+                                <i class="fas fa-lightbulb"></i>
+                                Sample Questions
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">2,847</div>
+                                <div class="stat-label">Conversations</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">98.5%</div>
+                                <div class="stat-label">Accuracy Rate</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-number">< 2s</div>
+                                <div class="stat-label">Response Time</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chat Interface -->
+                <section class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-title">
+                            <div class="ai-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="ai-info">
+                                <h3>MediBot Assistant</h3>
+                                <span class="ai-status">Ready to help</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="chat-action-btn" onclick="clearChat()" title="Clear Chat">
+                                <i class="fas fa-broom"></i>
+                            </button>
+                            <button class="chat-action-btn" onclick="exportChat()" title="Export">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="chat-action-btn" onclick="toggleVoiceMode()" title="Voice Mode">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatBox">
+                        <!-- Messages will be dynamically added here -->
+                    </div>
+
+                    <div class="chat-input-container">
+                        <div class="input-wrapper">
+                            <button class="attachment-btn" title="Attach file">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <textarea 
+                                id="userInput" 
+                                class="message-input" 
+                                placeholder="Ask about anatomy, medical procedures, or request 3D visualizations..."
+                                rows="1"
+                            ></textarea>
+                            <button class="voice-btn" id="micBtn" title="Voice input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send message">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-suggestions">
+                            <span class="suggestion-hint">Try asking:</span>
+                            <button class="suggestion-chip" onclick="useSuggestion('Show me the heart structure')">
+                                Heart structure
+                            </button>
+                            <button class="suggestion-chip" onclick="useSuggestion('How does the respiratory system work?')">
+                                Respiratory system
+                            </button>
+                            <button class="suggestion-chip" onclick="useSuggestion('Explain brain anatomy')">
+                                Brain anatomy
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script (1).js"></script>
+</body>
+</html>
